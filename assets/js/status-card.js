@@ -27,7 +27,7 @@ const PRESETS=[
 ];
 const INKS=['#ffffff','#111111','#f5f1e8','#ffd84a','#feb47b','#ff5a4e','#f857a6','#25d366','#3fb6c8','#8ec5fc','#e0c3fc'];
 const ALIGN={left:'M4 6h16M4 10h10M4 14h16M4 18h10',center:'M4 6h16M7 10h10M4 14h16M7 18h10',right:'M4 6h16M10 10h10M4 14h16M10 18h10'};
-const DEF={text:'Paling anti dengar "sekarang bolanya di kita atau di mereka?"\nKalau memang mau hasilnya, ya ambil bolanya.\n\nTerlalu banyak hal yang tidak perlu dikerjakan, akhirnya malah tidak fokus ke yang penting.\n\nMindset menentukan hasil, jauh sebelum hasilnya kelihatan.',
+const DEF={text:'',
   runs:null,cap:'',font:'Literata',size:58,lh:1.45,align:'left',bold:false,ital:false,mode:'g',c1:'#141e30',c2:'#35577d',angle:180,ink:'#ffffff'};
 
 const KEY='toolbox.card.v1';
