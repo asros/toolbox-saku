@@ -1,4 +1,4 @@
-const V='toolbox-v9';
+const V='toolbox-v10';
 const CORE=['./','./index.html','./manifest.webmanifest',
   './assets/css/base.css','./assets/css/status-card.css','./assets/css/journal.css',
   './assets/js/core.js','./assets/js/status-card.js','./assets/js/journal.js','./assets/js/drive-sync.js','./assets/js/app.js',
@@ -10,7 +10,9 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   // own files: network first so updates arrive, cache as fallback (offline)
   if(u.origin===location.origin){
-    e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'))));
+    /* always ask the server first (skip the browser cache) so files never mix versions */
+    const req=e.request.mode==='navigate'?e.request:new Request(e.request.url,{cache:'no-cache',credentials:'same-origin'});
+    e.respondWith(fetch(req).then(r=>{const c=r.clone();caches.open(V).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'))));
     return;
   }
   // Google Fonts: cache first, so fonts work offline after first use
