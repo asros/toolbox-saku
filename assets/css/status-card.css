@@ -1,0 +1,54 @@
+/* status card editor */
+.top{display:flex;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top)) 10px 6px}
+.top .sp{flex:1}
+.ic{width:clamp(38px,11vw,44px);height:clamp(38px,11vw,44px);border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.09);flex:none}
+.ic[aria-pressed=true]{background:var(--ink);color:#111}
+.ic:disabled{opacity:.3;cursor:default}
+.aa{font:600 17px/1 Literata,Georgia,serif}
+#inkBar{width:18px;height:4px;border-radius:2px;margin-top:-2px}
+#bgDot{width:24px;height:24px;border-radius:50%;border:2px solid #fff}
+#done{height:40px;padding:0 18px;border-radius:20px;background:var(--ink);color:#111;font-weight:600;flex:none}
+#stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+#box{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgb(0 0 0/.55)}
+#cv{display:block;width:100%;height:100%;cursor:text}
+#ed{position:absolute;top:50%;transform:translateY(-50%);padding:0;margin:0;outline:0;white-space:pre-wrap;overflow-wrap:break-word;overflow-y:auto;min-height:1.2em}
+#ed:empty::before{content:attr(data-ph);opacity:.5}
+#fmt{gap:8px}
+#fmt .ic{font:600 18px/1 Outfit,sans-serif}
+#fmt .dot{width:34px;height:34px}
+#fmt .sep{flex:none;width:1px;height:28px;background:var(--line)}
+#clr{flex:none;height:40px;padding:0 12px;border-radius:20px;background:rgb(255 255 255/.09);font-size:14px}
+#vs{position:absolute;left:8px;top:50%;transform:translateY(-50%);height:min(220px,55%);width:32px;writing-mode:vertical-lr;direction:rtl;accent-color:#fff}
+
+.panel{padding:4px 0 2px}
+.row{display:flex;gap:12px;overflow-x:auto;padding:6px 14px;scrollbar-width:none;align-items:center}
+.row::-webkit-scrollbar{display:none}
+#fonts{align-items:flex-start}
+.fo{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute);width:66px;text-align:center;line-height:1.15}
+.fo b{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--ink);font-size:21px;font-weight:400;border:2px solid transparent}
+.fo[aria-pressed=true] b{background:var(--ink);color:#111}
+.fo[aria-pressed=true]{color:var(--ink)}
+.fo.up b{background:none;border:2px dashed var(--line);font:400 26px Outfit,sans-serif}
+.dot{flex:none;position:relative;width:40px;height:40px;margin:2px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px rgb(255 255 255/.35);overflow:hidden}
+.dot[aria-pressed=true]{box-shadow:0 0 0 2px #fff;transform:scale(1.08)}
+.dot input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.rainbow{background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)}
+.pill{flex:none;height:40px;padding:0 16px;border-radius:20px;background:var(--chip);font-size:15px}
+.pill[aria-pressed=true]{background:var(--ink);color:#111}
+.mini{flex:1 1 160px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;white-space:nowrap}
+.mini input{flex:1;accent-color:#fff;height:32px}
+.lbl{flex:none;font-size:13px;color:var(--mute)}
+
+.bot{display:flex;gap:10px;align-items:center;padding:8px 12px max(10px,env(safe-area-inset-bottom))}
+#cap{flex:1;height:48px;border-radius:24px;background:var(--chip);border:0;padding:0 18px;font:16px Outfit,sans-serif;color:var(--ink)}
+#cap::placeholder{color:var(--mute)}
+#send{height:52px;padding:0 20px 0 16px;border-radius:26px;background:var(--wa);color:#06210f;display:flex;align-items:center;gap:8px;font-weight:600;flex:none}
+#send svg{stroke-width:2.2}
+
+/* save sheet */
+#sheet{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+#sheet img{max-height:64vh;max-width:100%;border-radius:14px}
+#sheet p{margin:0;color:var(--mute);text-align:center;max-width:30em;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.big{height:48px;padding:0 22px;border-radius:24px;font-weight:600;background:var(--chip)}
+.big.go{background:var(--wa);color:#06210f}

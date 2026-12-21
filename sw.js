@@ -1,5 +1,8 @@
-const V='toolbox-v6';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const V='toolbox-v7';
+const CORE=['./','./index.html','./manifest.webmanifest',
+  './assets/css/base.css','./assets/css/status-card.css','./assets/css/journal.css',
+  './assets/js/core.js','./assets/js/status-card.js','./assets/js/journal.js','./assets/js/drive-sync.js','./assets/js/app.js',
+  './assets/icons/icon-192.png','./assets/icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
