@@ -906,7 +906,7 @@ $('jRestore').addEventListener('change',async e=>{
 
 /* ================= Google Drive sync =================
    Fill GCID with the OAuth client ID (web application, origin https://asros.github.io). */
-const GCID='';
+const GCID='706956161925-5fuv0mt6i901vbm50ctbj9qcdei147fo.apps.googleusercontent.com';
 const DKEY='toolbox.journal.drive',DELKEY='toolbox.journal.deleted';
 const DS={get(){try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch(e){return {}}},set(o){try{localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}}};
 const getDel=()=>{try{return JSON.parse(localStorage.getItem(DELKEY))||{}}catch(e){return {}}};
