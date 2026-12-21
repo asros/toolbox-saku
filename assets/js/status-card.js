@@ -44,7 +44,8 @@ function set(p){
   const now=Date.now();
   if(now-lastPush>700){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()}
   lastPush=now;
-  Object.assign(S,p);persist();sync();draw();
+  Object.assign(S,p);S.updated=Date.now();persist();sync();draw();
+  markDirty('card');
 }
 
 /* ---------- drawing ---------- */
@@ -346,3 +347,13 @@ $('dlBtn').addEventListener('click',async()=>{
 const closeSheet=()=>$('sheet').classList.add('hide');
 $('shClose').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+
+/* sync: the last card and its settings */
+SYNC.card={file:'status-card.json',label:'Status card',what:()=>'Kartu terakhir',
+  exp:()=>({app:'toolbox-saku-status-card',v:1,S}),
+  merge:o=>{
+    const r=o&&o.S;
+    if(!r||typeof r!=='object'||!((+r.updated||0)>(+S.updated||0)))return 0;
+    S={...DEF,...r};if(!Array.isArray(S.runs))S.runs=[{t:String(S.text||'')}];
+    persist();sync();draw();return 1;
+  }};

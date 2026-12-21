@@ -2,6 +2,11 @@
 const MOODS=[{k:'senang',n:'Senang',c:'#ffb340'},{k:'semangat',n:'Semangat',c:'#ff6a3d'},{k:'tenang',n:'Tenang',c:'#34c759'},{k:'biasa',n:'Biasa',c:'#8e8e93'},{k:'capek',n:'Capek',c:'#5e5ce6'},{k:'sedih',n:'Sedih',c:'#0a84ff'},{k:'kesal',n:'Kesal',c:'#ff3b30'}];
 let J=[],jCur=null,jSaveT=null,jOK=true,jLoaded=false,jFileReady=null;
 const purl=new Map();
+/* deleted entries are remembered so a sync does not bring them back */
+const DELKEY='toolbox.journal.deleted';
+const getDel=()=>{try{return JSON.parse(localStorage.getItem(DELKEY))||{}}catch(e){return {}}};
+const setDel=o=>{try{localStorage.setItem(DELKEY,JSON.stringify(o))}catch(e){}};
+const markDel=id=>{const d=getDel();d[id]=Date.now();setDel(d);markDirty('journal')};
 const jdb=async(mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const tx=d.transaction('entries',mode),r=fn(tx.objectStore('entries'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)})};
 const jPut=e=>jdb('readwrite',st=>st.put(e)).catch(()=>toast('Gagal menyimpan'));
 const jDrop=id=>jdb('readwrite',st=>st.delete(id)).catch(()=>{});
@@ -43,7 +48,7 @@ function jBanner(){
   if(inClaude){w.innerHTML='<span>Ini pratinjau di Claude. Jurnal di sini hanya tersimpan di browser ini. Pakai versi aplikasi di HP untuk jurnal yang sebenarnya.</span>';w.classList.remove('hide');return}
   const g=DS.get();
   if(g.email){
-    if(g.dirty&&!tokOk()){w.innerHTML='<span>Ada tulisan yang belum tersimpan ke Drive.</span><button data-act="sync">Sinkron</button>';w.classList.remove('hide')}
+    if(g.dirty&&g.dirty.journal&&!tokOk()){w.innerHTML='<span>Ada tulisan yang belum tersimpan ke Drive.</span><button data-act="sync">Sinkron</button>';w.classList.remove('hide')}
     else w.classList.add('hide');
     return;
   }
@@ -83,7 +88,7 @@ function jFlush(){
   if(!jCur||isEmptyE(jCur))return;
   const e={...jCur};jPut(e);
   const i=J.findIndex(x=>x.id===e.id);if(i<0)J.push(e);else J[i]=e;
-  markDirty();
+  markDirty('journal');
 }
 function jClose(){
   if(!jCur)return;
@@ -153,7 +158,7 @@ async function backupFile(){
   return new File([txt],`jurnal-backup-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.txt`,{type:'text/plain'});
 }
 async function jOpenSet(){
-  $('jSet').classList.remove('hide');gUi();if(driveOn())loadGsi().catch(()=>{});
+  $('jSet').classList.remove('hide');gUi();
   const lb=getLB();
   $('jLast').textContent=lb?fFull.format(new Date(lb)):'Belum pernah';
   $('jCount').textContent=String(J.length);
@@ -203,6 +208,14 @@ $('jRestore').addEventListener('change',async e=>{
     const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.entries))throw new Error('bad');
     const n=await mergeIn(o);
     $('jCount').textContent=String(J.length);toast(n?`${n} jurnal dipulihkan`:'Semua jurnal sudah ada');
-    if(n)markDirty();
+    if(n)markDirty('journal');
   }catch(err){toast('File backup tidak bisa dibaca')}
 });
+
+/* sync: one file per tool in the Drive folder */
+async function jEnsure(){if(!jLoaded)await jLoad();if(!jOK)throw new Error('storage')}
+SYNC.journal={file:'jurnal.json',legacy:'jurnal-sync.json',label:'Jurnal',
+  what:()=>jLoaded?`${J.length} tulisan`:'Tulisan dan foto',
+  exp:async()=>{await jEnsure();return exportObj()},
+  merge:async o=>{await jEnsure();return o&&Array.isArray(o.entries)?mergeIn(o):0}};
+$('jToSet').addEventListener('click',()=>{$('jSet').classList.add('hide');location.hash='home';openSettings()});

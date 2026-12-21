@@ -1,5 +1,5 @@
 /* Toolbox saku: routing, shortcuts and start-up. Loaded last. */
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();endEdit();openPanel(null);if(jCur)jClose();else $('jSet').classList.add('hide')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();endEdit();openPanel(null);if(jCur)jClose();else $('jSet').classList.add('hide');$('setS').classList.add('hide')}});
 
 /* ---------- routing ---------- */
 const VIEWS=['home','card','journal'];
@@ -7,7 +7,8 @@ function route(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
   for(const x of VIEWS)$('v-'+x).classList.toggle('on',x===v);
   if(v==='card'){fit();draw()}
-  if(v==='journal'&&!jLoaded){jLoad();if(driveOn()&&DS.get().email)loadGsi().catch(()=>{})}
+  if(v==='journal'&&!jLoaded)jLoad();
+  if(v==='home')gUi();
   document.querySelector('meta[name=theme-color]').content=v==='journal'?(matchMedia('(prefers-color-scheme: dark)').matches?'#000000':'#f2f2f7'):'#0b0b0d';
 }
 addEventListener('hashchange',route);
@@ -21,6 +22,7 @@ function start(d){
   document.fonts?.addEventListener?.('loadingdone',()=>draw());
   $('gf').addEventListener('load',()=>draw());
   restoreFonts();
+  if(driveOn()&&driveLinked())loadGsi().catch(()=>{});
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

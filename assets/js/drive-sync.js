@@ -1,18 +1,27 @@
-/* ================= Google Drive sync =================
-   Fill GCID with the OAuth client ID (web application, origin https://asros.github.io). */
+/* ================= Google Drive sync, shared by every tool =================
+   Each tool adds itself to SYNC (see core.js) with:
+     file    name of its file in the Drive folder "Toolbox saku"
+     legacy  optional older file name to pull once (anywhere this app can see)
+     exp()   returns a JSON-safe object of its data
+     merge(o) merges such an object in, returns how many items changed
+   Tools call markDirty(name) after a change. */
 const GCID='706956161925-5fuv0mt6i901vbm50ctbj9qcdei147fo.apps.googleusercontent.com';
-const DKEY='toolbox.journal.drive',DELKEY='toolbox.journal.deleted';
+const FOLDER='Toolbox saku';
+const DKEY='toolbox.drive';
 const DS={get(){try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch(e){return {}}},set(o){try{localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}}};
-const getDel=()=>{try{return JSON.parse(localStorage.getItem(DELKEY))||{}}catch(e){return {}}};
-const setDel=o=>{try{localStorage.setItem(DELKEY,JSON.stringify(o))}catch(e){}};
-const markDel=id=>{const d=getDel();d[id]=Date.now();setDel(d);markDirty()};
-let tok=null,tokExp=0,gsiP=null,syncing=false,pulled=false,syncT=null;
-const syncIfOn=()=>{if(driveOn()&&DS.get().email)syncNow(true)};
-const tokOk=()=>!!tok&&Date.now()<tokExp-60000;
+/* move the account over from the journal-only version */
+try{const old=JSON.parse(localStorage.getItem('toolbox.journal.drive')||'null');if(old&&old.email&&!DS.get().email)DS.set({email:old.email,dirty:{journal:true},last:old.last||0});localStorage.removeItem('toolbox.journal.drive')}catch(e){}
+
+let tok=null,tokExp=0,gsiP=null,syncing=false,syncT=null;
+const pulled={};
 const driveOn=()=>!!GCID&&!inClaude;
-function markDirty(){
+const tokOk=()=>!!tok&&Date.now()<tokExp-60000;
+const driveLinked=()=>!!DS.get().email;
+const hasDirty=g=>Object.keys(g.dirty||{}).length>0;
+const syncIfOn=()=>{if(driveOn()&&driveLinked())syncNow(true)};
+function markDirty(name){
   const g=DS.get();if(!g.email)return;
-  g.dirty=true;DS.set(g);
+  g.dirty={...(g.dirty||{}),[name]:true};DS.set(g);
   clearTimeout(syncT);syncT=setTimeout(()=>syncNow(false),4000);
 }
 const loadGsi=()=>gsiP||(gsiP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=res;sc.onerror=()=>{gsiP=null;rej(new Error('gsi'))};document.head.appendChild(sc)}));
@@ -34,69 +43,89 @@ async function gapi(path,opt={}){
   if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}
   return r;
 }
-const q=x=>encodeURIComponent(x);
-async function ensureFolder(g){
-  if(g.folderId){try{const j=await (await gapi(`/drive/v3/files/${g.folderId}?fields=id,trashed`)).json();if(!j.trashed)return}catch(e){if(e.auth)throw e}}
-  const l=await (await gapi(`/drive/v3/files?q=${q("name='Toolbox Jurnal' and mimeType='application/vnd.google-apps.folder' and trashed=false")}&fields=files(id)`)).json();
-  if(l.files&&l.files.length){g.folderId=l.files[0].id;return}
-  const c=await (await gapi('/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Toolbox Jurnal',mimeType:'application/vnd.google-apps.folder'})})).json();
-  g.folderId=c.id;
+const qs=x=>encodeURIComponent(x);
+const firstId=async query=>{const l=await (await gapi(`/drive/v3/files?q=${qs(query)}&fields=files(id)&orderBy=modifiedTime desc`)).json();return l.files&&l.files[0]?l.files[0].id:null};
+async function alive(id){
+  if(!id)return false;
+  try{return !(await (await gapi(`/drive/v3/files/${id}?fields=trashed`)).json()).trashed}catch(e){if(e.auth)throw e;return false}
 }
-async function findFile(g){
-  if(g.fileId){try{const j=await (await gapi(`/drive/v3/files/${g.fileId}?fields=id,trashed`)).json();if(!j.trashed)return}catch(e){if(e.auth)throw e}}
-  const l=await (await gapi(`/drive/v3/files?q=${q(`name='jurnal-sync.json' and '${g.folderId}' in parents and trashed=false`)}&fields=files(id)`)).json();
-  g.fileId=l.files&&l.files[0]?l.files[0].id:null;
+async function ensureFolder(g){
+  if(await alive(g.folderId))return;
+  g.folderId=await firstId(`name='${FOLDER}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  if(g.folderId)return;
+  g.folderId=(await (await gapi('/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FOLDER,mimeType:'application/vnd.google-apps.folder'})})).json()).id;
+}
+async function fileFor(g,name,p){
+  g.files=g.files||{};
+  if(await alive(g.files[name]))return g.files[name];
+  return g.files[name]=await firstId(`name='${p.file}' and '${g.folderId}' in parents and trashed=false`);
+}
+async function upload(g,name,p,body){
+  const id=g.files[name];
+  if(id){await gapi(`/upload/drive/v3/files/${id}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});return}
+  const bd='tbx'+Date.now(),meta=JSON.stringify({name:p.file,parents:[g.folderId],mimeType:'application/json'});
+  g.files[name]=(await (await gapi('/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},
+    body:`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`})).json()).id;
 }
 async function syncNow(interactive){
   if(!driveOn()||syncing)return;
   const g=DS.get();
   if(!g.email&&!interactive)return;
-  if(!navigator.onLine){if(g.email){g.dirty=true;DS.set(g)}gUi();return}
+  if(!navigator.onLine){gUi();return}
   syncing=true;gUi('Menyinkronkan...');
+  let failed=false;
   try{
-    if(!(await getToken(interactive))){g.dirty=true;DS.set(g);return}
+    if(!(await getToken(interactive)))return;
     if(!g.email){try{g.email=(await (await gapi('/oauth2/v3/userinfo')).json()).email||'Akun Google'}catch(e){g.email='Akun Google'}}
-    await ensureFolder(g);await findFile(g);
-    /* first sync of each session also pulls what is in Drive (new phone, other device) */
-    if(g.fileId&&!pulled){
-      try{const o=await (await gapi(`/drive/v3/files/${g.fileId}?alt=media`)).json();if(o&&Array.isArray(o.entries)){const n=await mergeIn(o);if(n)toast(`${n} jurnal diambil dari Drive`)}}catch(e){if(e.auth)throw e}
-      pulled=true;
+    g.dirty=g.dirty||{};
+    await ensureFolder(g);
+    for(const [name,p] of Object.entries(SYNC)){
+      const id=await fileFor(g,name,p);
+      let fresh=false;
+      /* first sync of each session also pulls what is in Drive (new phone, other device) */
+      if(!pulled[name]){
+        const src=id||(p.legacy?await firstId(`name='${p.legacy}' and trashed=false`):null);
+        if(src){try{const o=await (await gapi(`/drive/v3/files/${src}?alt=media`)).json();const n=await p.merge(o);if(n&&p.label)toast(`${p.label} diambil dari Drive`)}catch(e){if(e.auth)throw e}}
+        pulled[name]=true;fresh=true;
+      }
+      if(g.dirty[name]||fresh||!id){await upload(g,name,p,JSON.stringify(await p.exp()));delete g.dirty[name]}
     }
-    const body=JSON.stringify(await exportObj());
-    if(g.fileId)await gapi(`/upload/drive/v3/files/${g.fileId}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});
-    else{
-      const bd='tbx'+Date.now(),meta=JSON.stringify({name:'jurnal-sync.json',parents:[g.folderId],mimeType:'application/json'});
-      const j=await (await gapi('/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},
-        body:`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`})).json();
-      g.fileId=j.id;pulled=true;
-    }
-    g.last=Date.now();g.dirty=false;
+    g.last=Date.now();
   }catch(e){
-    g.dirty=true;
-    if(interactive&&!g.last&&!g.fileId&&!g.email)toast('Gagal terhubung ke Google Drive');
-    else if(!e.auth)toast('Sinkron Drive gagal, dicoba lagi nanti');
+    failed=true;
+    if(!e.auth)toast(g.last||g.folderId?'Sinkron Drive gagal, dicoba lagi nanti':'Gagal terhubung ke Google Drive');
   }finally{
-    const cur=DS.get();if(cur.email||g.email)DS.set({...cur,...g});
-    syncing=false;gUi();jRender();
+    if(g.email){if(failed)for(const n of Object.keys(SYNC))if(!pulled[n])g.dirty={...(g.dirty||{}),[n]:true};DS.set({...DS.get(),...g})}
+    syncing=false;gUi();if(typeof jRender==='function'&&jLoaded)jRender();
   }
 }
+
+/* settings screen on the home page */
 function gUi(msg){
   const g=DS.get(),on=!!g.email;
   $('gAcc').textContent=on?g.email:'Belum terhubung';
-  $('gLast').textContent=msg||(g.last?fFull.format(new Date(g.last)):'Belum pernah')+(on&&g.dirty&&!msg?' (ada perubahan baru)':'');
+  $('gLast').textContent=msg||(g.last?fFull.format(new Date(g.last)):'Belum pernah')+(on&&hasDirty(g)&&!msg?' (ada perubahan baru)':'');
   $('gConn').classList.toggle('hide',on);$('gSync').classList.toggle('hide',!on);$('gOff').classList.toggle('hide',!on);
   $('gConn').disabled=!driveOn()||syncing;$('gSync').disabled=syncing;
   $('gNote').textContent=inClaude?'Sinkron Google Drive hanya bisa di versi aplikasi (PWA), tidak di Claude.'
-    :!GCID?'Sinkron Google Drive belum aktif. Aplikasi ini masih perlu Google Client ID.'
-    :on?'Jurnal tersimpan otomatis ke folder Toolbox Jurnal di Google Drive akun ini, beberapa detik setelah kamu berhenti menulis dan setiap kali menutup jurnal.'
-    :'Hubungkan sekali, lalu jurnal otomatis tersimpan ke folder Toolbox Jurnal di Google Drive. Aplikasi hanya bisa membuka file yang dibuatnya sendiri.';
+    :!GCID?'Sinkron Google Drive belum aktif.'
+    :on?`Semua tool tersimpan otomatis ke folder ${FOLDER} di Google Drive akun ini, beberapa detik setelah ada perubahan.`
+    :`Hubungkan sekali, lalu semua tool otomatis tersimpan ke folder ${FOLDER} di Google Drive. Aplikasi hanya bisa membuka file yang dibuatnya sendiri.`;
+  $('gTools').innerHTML=Object.values(SYNC).map(p=>`<div class="jrow"><span>${esc(p.label)}</span><span class="jm2">${esc(p.what())}</span></div>`).join('');
+  $('homeDrive').textContent=on?(hasDirty(g)?'Drive: ada perubahan':'Drive: tersinkron'):'';
+  if($('jDrv'))$('jDrv').textContent=on?g.email:'Belum terhubung';
 }
+function openSettings(){$('setS').classList.remove('hide');gUi();if(driveOn())loadGsi().catch(()=>{})}
+$('setB').addEventListener('click',openSettings);
+$('setClose').addEventListener('click',()=>$('setS').classList.add('hide'));
 $('gConn').addEventListener('click',()=>syncNow(true));
 $('gSync').addEventListener('click',()=>syncNow(true));
 $('gOff').addEventListener('click',()=>{
   const b=$('gOff');
   if(b.textContent!=='Ketuk lagi untuk memutuskan'){b.textContent='Ketuk lagi untuk memutuskan';clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent='Putuskan Google Drive'},3000);return}
   try{if(tok&&window.google)google.accounts.oauth2.revoke(tok,()=>{})}catch(e){}
-  tok=null;pulled=false;DS.set({});b.textContent='Putuskan Google Drive';gUi();jRender();toast('Google Drive diputuskan. Jurnal tetap ada di HP.');
+  tok=null;for(const k in pulled)delete pulled[k];DS.set({});b.textContent='Putuskan Google Drive';gUi();
+  if(jLoaded)jRender();
+  toast('Google Drive diputuskan. Data tetap ada di HP.');
 });
-addEventListener('online',()=>{if(DS.get().dirty)syncNow(false)});
+addEventListener('online',()=>{if(hasDirty(DS.get()))syncNow(false)});

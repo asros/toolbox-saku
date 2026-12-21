@@ -11,6 +11,8 @@ const idb=()=>dbp||(dbp=new Promise((res,rej)=>{
 }));
 const inClaude=!!window.claude?.use;
 if(inClaude)window.claude.use('downloads').then(d=>{dl=d},()=>{});
+/* tools that sync to Google Drive add themselves here (see drive-sync.js) */
+const SYNC={};
 const pad=n=>String(n).padStart(2,'0');
 /* ---------- install (standalone version only) ---------- */
 let ip=null;

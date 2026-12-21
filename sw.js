@@ -1,4 +1,4 @@
-const V='toolbox-v8';
+const V='toolbox-v9';
 const CORE=['./','./index.html','./manifest.webmanifest',
   './assets/css/base.css','./assets/css/status-card.css','./assets/css/journal.css',
   './assets/js/core.js','./assets/js/status-card.js','./assets/js/journal.js','./assets/js/drive-sync.js','./assets/js/app.js',

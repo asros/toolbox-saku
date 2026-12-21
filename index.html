@@ -21,8 +21,8 @@
 <body>
 
 <section class="view" id="v-home">
-  <h1>Toolbox saku</h1>
-  <p>Alat kecil untuk sehari-hari.</p>
+  <div class="hhead"><h1>Toolbox saku</h1><button class="ic" id="setB" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
+  <p>Alat kecil untuk sehari-hari. <span id="homeDrive"></span></p>
   <div class="apps">
     <a class="app" href="#card"><i>&ldquo;</i>Status card</a>
     <a class="app" href="#journal"><i class="jico"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 016.5 3H19v15H6.5A1.5 1.5 0 005 19.5z"/><path d="M5 19.5A1.5 1.5 0 006.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg></i>Jurnal</a>
@@ -99,7 +99,7 @@
   <div class="jtop">
     <button class="jlink" id="jBack">&lsaquo; Tool</button>
     <span class="sp"></span>
-    <button class="jlink" id="jSetB">Drive</button>
+    <button class="jlink" id="jSetB">Backup</button>
   </div>
   <div class="jscroll">
     <h1 class="jt">Jurnal</h1>
@@ -140,17 +140,11 @@
 </div>
 
 <div id="jSet" class="jsheet hide" role="dialog" aria-label="Backup jurnal">
-  <div class="jbar"><span class="sp"></span><b>Drive &amp; backup</b><span class="sp"></span><button class="jlink b" id="jSetClose">Selesai</button></div>
+  <div class="jbar"><span class="sp"></span><b>Backup jurnal</b><span class="sp"></span><button class="jlink b" id="jSetClose">Selesai</button></div>
   <div class="jbody">
     <div class="jlab">Sinkron Google Drive</div>
-    <div class="jgrpL">
-      <div class="jrow"><span>Akun</span><span class="jm2" id="gAcc">Belum terhubung</span></div>
-      <div class="jrow"><span>Terakhir sinkron</span><span class="jm2" id="gLast">Belum pernah</span></div>
-    </div>
-    <button class="jbtn" id="gConn">Hubungkan Google Drive</button>
-    <button class="jbtn sec hide" id="gSync">Sinkron sekarang</button>
-    <button class="jbtn sec hide" id="gOff" style="color:#ff3b30">Putuskan Google Drive</button>
-    <p class="jnote" id="gNote"></p>
+    <div class="jgrpL"><div class="jrow"><span>Akun</span><span class="jm2" id="jDrv">Belum terhubung</span></div></div>
+    <button class="jbtn sec" id="jToSet">Atur di Pengaturan</button>
     <div class="jlab">Backup manual</div>
     <div class="jgrpL">
       <div class="jrow"><span>Backup terakhir</span><span class="jm2" id="jLast"></span></div>
@@ -161,7 +155,24 @@
     <button class="jbtn sec" id="jDl">Unduh file backup</button>
     <label class="jbtn sec">Pulihkan dari file<input type="file" id="jRestore" accept=".txt,.json,text/plain,application/json" class="hide"></label>
     <p class="jnote">Bagikan file backup membuka menu share. Pilih Drive, lalu pilih akun dan folder tujuan, misalnya folder Backup Jurnal. Drive biasanya mengingat akun dan folder terakhir, jadi berikutnya cukup ketuk Simpan.</p>
-    <p class="jnote">Jurnal tersimpan di HP ini saja. Kalau ganti HP atau data Chrome dihapus, pulihkan dari file backup terakhir.</p>
+    <p class="jnote">Kalau Google Drive belum terhubung, jurnal hanya tersimpan di HP ini. Kalau ganti HP atau data Chrome dihapus, pulihkan dari file backup terakhir.</p>
+  </div>
+</div>
+
+<div id="setS" class="jsheet hide" role="dialog" aria-label="Pengaturan">
+  <div class="jbar"><span class="sp"></span><b>Pengaturan</b><span class="sp"></span><button class="jlink b" id="setClose">Selesai</button></div>
+  <div class="jbody">
+    <div class="jlab">Sinkron Google Drive</div>
+    <div class="jgrpL">
+      <div class="jrow"><span>Akun</span><span class="jm2" id="gAcc">Belum terhubung</span></div>
+      <div class="jrow"><span>Terakhir sinkron</span><span class="jm2" id="gLast">Belum pernah</span></div>
+    </div>
+    <button class="jbtn" id="gConn">Hubungkan Google Drive</button>
+    <button class="jbtn sec hide" id="gSync">Sinkron sekarang</button>
+    <button class="jbtn sec hide" id="gOff" style="color:#ff3b30">Putuskan Google Drive</button>
+    <p class="jnote" id="gNote"></p>
+    <div class="jlab">Yang ikut tersinkron</div>
+    <div class="jgrpL" id="gTools"></div>
   </div>
 </div>
 
