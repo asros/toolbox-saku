@@ -1,7 +1,7 @@
 /* journal: iOS look */
 .app i.jico{background:linear-gradient(160deg,#a194ff,#6a5cf0);padding:0}
 .app i.jico svg{width:32px;height:32px;stroke:#fff;stroke-width:2}
-#v-journal,.jsheet{color-scheme:light dark;--jb:light-dark(#f2f2f7,#000);--jc:light-dark(#fff,#1c1c1e);--jt:light-dark(#000,#fff);--jm:light-dark(#6c6c70,#98989f);--jl:light-dark(#d1d1d6,#38383a);--ja:#6a5cf0;background:var(--jb);color:var(--jt);font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+#v-journal,.jsheet{color-scheme:light dark;--jf:'Lexend Deca',system-ui,sans-serif;--jb:light-dark(#f2f2f7,#000);--jc:light-dark(#fff,#1c1c1e);--jt:light-dark(#000,#fff);--jm:light-dark(#6c6c70,#98989f);--jl:light-dark(#d1d1d6,#38383a);--ja:#6a5cf0;background:var(--jb);color:var(--jt);font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
 #v-journal{position:relative}
 .jtop{display:flex;align-items:center;padding:max(6px,env(safe-area-inset-top)) 6px 0;min-height:52px}
 .jtop .sp,.jbar .sp,.jtools .sp{flex:1}
@@ -19,7 +19,8 @@
 .jmeta{font-size:13px;color:var(--jm)}
 .jmeta i{font-style:normal;margin-left:6px;color:var(--jt)}
 .jmeta i::before,.jm::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--m);margin-right:5px}
-.jcard b{font-size:17px;font-weight:600}
+.jcard b{font-size:17px;font-weight:600;font-family:var(--jf)}
+.jsnip{font-family:var(--jf)}
 .jsnip{font-size:15px;color:light-dark(#3a3a3c,#d1d1d6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
 .jempty{display:grid;gap:6px;text-align:center;padding:64px 24px;color:var(--jm)}
 .jempty b{color:var(--jt);font-size:20px}
@@ -47,20 +48,24 @@
 #jFmt{display:flex;gap:8px;padding:2px 10px 8px;overflow-x:auto}
 #jFmt button{flex:none;min-width:44px;height:40px;padding:0 10px;border-radius:10px;background:var(--jc);border:1px solid var(--jl);color:var(--jt);font-size:17px}
 #jFmt button[aria-pressed=true]{background:var(--ja);border-color:var(--ja);color:#fff}
-#jBody{font-family:inherit;font-size:17px;line-height:1.55;color:var(--jt);outline:0;min-height:38vh;caret-color:var(--ja);overflow-wrap:break-word}
+#jBody{font-family:var(--jf);font-size:17px;line-height:1.55;color:var(--jt);outline:0;min-height:38vh;caret-color:var(--ja);overflow-wrap:break-word}
 #jBody:empty::before{content:attr(data-ph);color:var(--jm)}
 #jBody ul,#jBody ol{padding-left:1.4em;margin:.3em 0}
 .jdel{align-self:flex-start;color:#ff3b30;font-family:inherit;font-size:16px;min-height:44px;margin-top:8px}
-.jbody{flex:1;overflow:auto;padding:16px 20px 24px;display:flex;flex-direction:column;gap:12px}
-#jTitle{border:0;border-bottom:1px solid var(--jl);background:none;font-family:inherit;font-size:24px;font-weight:700;line-height:1.2;color:var(--jt);outline:0;padding:4px 0 14px;caret-color:var(--ja)}
+.jbody{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 20px 24px;display:flex;flex-direction:column;gap:12px}
+#jTitle{border:0;border-bottom:1px solid var(--jl);background:none;font-family:var(--jf);font-size:24px;font-weight:700;line-height:1.2;color:var(--jt);outline:0;padding:4px 0 14px;caret-color:var(--ja)}
 #jTitle::placeholder{color:var(--jm)}
 .jphotos{display:flex;gap:8px;overflow-x:auto}
 .jp{position:relative;flex:none}
 .jp img{width:110px;height:110px;object-fit:cover;border-radius:12px;display:block}
 .jp button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;background:rgb(0 0 0/.55);color:#fff;font-size:18px}
 .jlab{font-size:13px;color:var(--jm);margin-top:6px}
-.jmood{display:flex;gap:8px;flex-wrap:wrap}
-.jm{height:38px;padding:0 14px;border-radius:19px;background:var(--jc);border:1px solid var(--jl);font-family:inherit;font-size:15px;display:flex;align-items:center}
+/* children keep their full height, so long text pushes the next block down instead of running under it */
+.jbody>*{flex-shrink:0}
+.jmlab{margin-top:0}
+.jmood{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px -20px 0;padding:0 20px 2px}
+.jmood::-webkit-scrollbar{display:none}
+.jm{flex:none;height:36px;padding:0 14px;border-radius:19px;background:var(--jc);border:1px solid var(--jl);font-family:inherit;font-size:15px;display:flex;align-items:center}
 .jm[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
 .jm[aria-pressed=true]::before{background:#fff}
 .jtools{display:flex;align-items:center;gap:8px;padding:6px 10px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--jl);background:var(--jc)}
@@ -76,3 +81,10 @@
 .jbtn:disabled{opacity:.5}
 .jnote{font-size:14px;color:var(--jm);margin:2px 4px 0;line-height:1.45}
 @media(max-width:379px){.jdate{font-size:14px}}
+
+/* font picker (opens with Aa) */
+#jFonts{display:flex;gap:8px;padding:0 10px 8px;overflow-x:auto;scrollbar-width:none}
+#jFonts::-webkit-scrollbar{display:none}
+#jFonts button{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;height:48px;padding:0 12px;border-radius:10px;background:var(--jc);border:1px solid var(--jl);color:var(--jt);font-size:16px;line-height:1.1}
+#jFonts button small{font:12px/1.1 -apple-system,Inter,system-ui,sans-serif;color:var(--jm)}
+#jFonts button[aria-checked=true]{border-color:var(--ja);box-shadow:inset 0 0 0 1px var(--ja)}

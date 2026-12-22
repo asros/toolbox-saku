@@ -271,7 +271,7 @@ $('fonts').addEventListener('click',e=>{
   set({font:FONTS[b.dataset.i].f});
 });
 $('undo').addEventListener('click',()=>{const p=hist.pop();if(p){S=JSON.parse(p);lastPush=0;persist();if(editing)ed.innerHTML=runsToHtml(S.runs);sync();draw()}});
-$('close').addEventListener('click',()=>{endEdit();openPanel(null);location.hash='home'});
+$('close').addEventListener('click',()=>{endEdit();openPanel(null);go('home')});
 
 /* ---------- own fonts, kept in this browser ---------- */
 async function storeFont(name,buf){try{const d=await idb();d.transaction('fonts','readwrite').objectStore('fonts').put({name,buf})}catch(e){}}

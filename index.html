@@ -13,10 +13,10 @@
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Literata:ital,wght@0,400;0,600;1,400;1,600&family=Bitter:ital,wght@0,400;0,600;1,400;1,600&family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=DM+Serif+Display:ital@0;1&family=Caveat:wght@400;600&family=Quicksand:wght@400;600;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=11">
-<link rel="stylesheet" href="assets/css/status-card.css?v=11">
-<link rel="stylesheet" href="assets/css/journal.css?v=11">
+<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Literata:ital,wght@0,400;0,600;1,400;1,600&family=Bitter:ital,wght@0,400;0,600;1,400;1,600&family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=DM+Serif+Display:ital@0;1&family=Caveat:wght@400;600&family=Quicksand:wght@400;600;700&family=Inter:wght@400;600;700&family=Lexend+Deca:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css?v=14">
+<link rel="stylesheet" href="assets/css/status-card.css?v=14">
+<link rel="stylesheet" href="assets/css/journal.css?v=14">
 </head>
 <body>
 
@@ -129,12 +129,13 @@
     <button data-c="insertUnorderedList" aria-label="Daftar berpoin">&bull; Daftar</button>
     <button data-c="insertOrderedList" aria-label="Daftar bernomor">1. Daftar</button>
   </div>
+  <div id="jFonts" class="hide" role="radiogroup" aria-label="Font jurnal"></div>
   <div class="jbody">
     <input type="text" id="jTitle" placeholder="Judul" aria-label="Judul">
+    <div class="jlab jmlab">Perasaan</div>
+    <div class="jmood" id="jMood"></div>
     <div id="jBody" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi jurnal" data-ph="Mulai menulis..."></div>
     <div class="jphotos" id="jPh"></div>
-    <div class="jlab">Perasaan</div>
-    <div class="jmood" id="jMood"></div>
     <button class="jdel" id="jDel">Hapus jurnal</button>
   </div>
 </div>
@@ -185,12 +186,18 @@
     <button class="big" id="shClose">Tutup</button>
   </div>
 </div>
+<div id="exitD" class="hide" role="alertdialog" aria-modal="true" aria-labelledby="exitT">
+  <div class="exbox">
+    <b id="exitT">Apa kamu mau keluar?</b>
+    <div class="exbtns"><button id="exitNo">Batal</button><button id="exitYes">Keluar</button></div>
+  </div>
+</div>
 <div id="toast" class="hide"></div>
 
-<script src="assets/js/core.js?v=11"></script>
-<script src="assets/js/status-card.js?v=11"></script>
-<script src="assets/js/journal.js?v=11"></script>
-<script src="assets/js/drive-sync.js?v=11"></script>
-<script src="assets/js/app.js?v=11"></script>
+<script src="assets/js/core.js?v=14"></script>
+<script src="assets/js/status-card.js?v=14"></script>
+<script src="assets/js/journal.js?v=14"></script>
+<script src="assets/js/drive-sync.js?v=14"></script>
+<script src="assets/js/app.js?v=14"></script>
 </body>
 </html>

@@ -58,7 +58,7 @@ function jBanner(){
 $('jWarn').addEventListener('click',e=>{if(e.target.closest('[data-act=backup]'))jOpenSet();if(e.target.closest('[data-act=sync]'))syncNow(true)});
 $('jQ').addEventListener('input',jRender);
 $('jList').addEventListener('click',e=>{const b=e.target.closest('.jcard');if(b)jOpen(J.find(x=>x.id===b.dataset.id))});
-$('jBack').addEventListener('click',()=>{location.hash='home'});
+$('jBack').addEventListener('click',()=>{go('home')});
 
 /* editor */
 const isEmptyE=e=>!e.title.trim()&&!e.text.trim()&&!e.photos.length;
@@ -74,7 +74,7 @@ function jOpen(e){
   $('jDate').value=jCur.created;jDateLabel();$('jTitle').value=jCur.title;
   $('jBody').innerHTML=typeof jCur.html==='string'?cleanHtml(jCur.html):textToHtml(jCur.text);
   $('jDel').classList.toggle('hide',!e);$('jDel').textContent='Hapus jurnal';
-  $('jFmt').classList.add('hide');$('jAa').setAttribute('aria-pressed','false');
+  $('jFmt').classList.add('hide');$('jFonts').classList.add('hide');$('jAa').setAttribute('aria-pressed','false');
   jRenderEd();$('jEd').classList.remove('hide');
   if(!e)$('jTitle').focus();
 }
@@ -110,7 +110,7 @@ jb.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertT
 $('jDate').addEventListener('change',e=>{if(e.target.value){jCur.created=e.target.value;jDateLabel();jTouch()}});
 $('jDate').addEventListener('click',e=>{try{e.target.showPicker()}catch(x){}});
 $('jAa').addEventListener('pointerdown',e=>{if(document.activeElement===jb)e.preventDefault()});
-$('jAa').addEventListener('click',()=>{const on=$('jFmt').classList.toggle('hide');$('jAa').setAttribute('aria-pressed',!on);jFmtState()});
+$('jAa').addEventListener('click',()=>{const on=$('jFmt').classList.toggle('hide');$('jFonts').classList.toggle('hide',on);$('jAa').setAttribute('aria-pressed',!on);jFmtState()});
 $('jFmt').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('jFmt').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -218,4 +218,22 @@ SYNC.journal={file:'jurnal.json',legacy:'jurnal-sync.json',label:'Jurnal',
   what:()=>jLoaded?`${J.length} tulisan`:'Tulisan dan foto',
   exp:async()=>{await jEnsure();return exportObj()},
   merge:async o=>{await jEnsure();return o&&Array.isArray(o.entries)?mergeIn(o):0}};
-$('jToSet').addEventListener('click',()=>{$('jSet').classList.add('hide');location.hash='home';openSettings()});
+$('jToSet').addEventListener('click',()=>{$('jSet').classList.add('hide');go('home');openSettings()});
+
+/* ---------- font for writing (one choice for all entries, kept on this device) ---------- */
+/* Caecilia and Bookerly are paid fonts, so each one is tried from the device first and falls back to a free look alike */
+const JFONTS=[
+  {k:'lexend',n:'Lexend Deca',d:'Bawaan',f:"'Lexend Deca',system-ui,sans-serif"},
+  {k:'sistem',n:'Font HP',d:'Sans sistem',f:"-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"},
+  {k:'bookerly',n:'Literata',d:'Mirip Bookerly',f:"Bookerly,Literata,Georgia,serif"},
+  {k:'caecilia',n:'Bitter',d:'Mirip Caecilia',f:"'PMN Caecilia',Caecilia,Bitter,'Roboto Slab',serif"}];
+const JFKEY='toolbox.journal.font';
+function jSetFont(k){
+  const f=JFONTS.find(x=>x.k===k)||JFONTS[0];
+  try{localStorage.setItem(JFKEY,f.k)}catch(e){}
+  for(const el of [$('v-journal'),$('jEd')])el.style.setProperty('--jf',f.f);
+  $('jFonts').innerHTML=JFONTS.map(x=>`<button role="radio" data-k="${x.k}" aria-checked="${x.k===f.k}" style="font-family:${x.f.replace(/"/g,'')}">${x.n}<small>${x.d}</small></button>`).join('');
+}
+$('jFonts').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('jFonts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)jSetFont(b.dataset.k)});
+jSetFont((()=>{try{return localStorage.getItem(JFKEY)}catch(e){return null}})());

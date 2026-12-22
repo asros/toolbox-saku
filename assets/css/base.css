@@ -24,3 +24,11 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 
 
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:12px;z-index:30;font-size:15px}
+
+/* exit confirm (phone back button on the home page) */
+#exitD{position:fixed;inset:0;z-index:40;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:24px}
+#exitD .exbox{width:min(320px,100%);background:#1c1c22;border:1px solid var(--line);border-radius:18px;padding:22px 20px 14px;display:grid;gap:18px;text-align:center}
+#exitD b{font-size:18px;font-weight:600}
+#exitD .exbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#exitD button{height:46px;border-radius:12px;background:var(--chip);font-weight:600}
+#exitD #exitYes{background:#ff453a;color:#fff}
