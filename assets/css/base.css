@@ -8,27 +8,35 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .hide{display:none!important}
 .view{display:none;height:100%}.view.on{display:flex;flex-direction:column}
 
-/* home */
-#v-home{padding:max(28px,env(safe-area-inset-top)) 20px 24px;overflow:auto}
-#v-home .hhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#v-home .hhead .ic{width:44px;height:44px}
-#homeDrive{color:var(--mute)}
-#v-home h1{font-size:clamp(34px,9vw,46px);line-height:1.05;margin:8px 0 6px}
-#v-home>p{color:var(--mute);margin:0 0 32px}
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:24px 12px;max-width:640px}
-.app{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:inherit;font-size:13px;text-align:center}
-.app i{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(160deg,#ff7e5f,#feb47b);color:#fff;font:600 44px/1 Literata,Georgia,serif;font-style:normal;padding-top:14px;box-shadow:0 6px 16px rgb(0 0 0/.45)}
-.app.soon{color:var(--mute)}
-.app.soon i{background:none;border:2px dashed var(--line);color:var(--mute);font:400 30px/1 Outfit,sans-serif;padding:0;box-shadow:none}
-#inst{margin-top:36px;height:48px;padding:0 22px;border-radius:24px;background:var(--wa);color:#06210f;font-weight:600}
+/* home: light on purpose, whatever the theme of the phone */
+#v-home{color-scheme:light;overflow:auto;color:#15171c;background:linear-gradient(180deg,#cfe0ff 0,#e6eeff 150px,#f5f6f9 330px);font-family:-apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",sans-serif}
+.hin{width:100%;max-width:560px;margin:0 auto;padding:env(safe-area-inset-top) 14px max(28px,env(safe-area-inset-bottom))}
+#v-home a{color:inherit;text-decoration:none}#v-home em{font-style:normal;color:#5f6673}#v-home :focus-visible{outline-color:#2459f5}
+.hh{position:relative;display:flex;align-items:center;justify-content:center;height:60px}
+.hh h1{font-size:18px;font-weight:600;margin:0}
+.hh .ic{position:absolute;right:0;top:8px;width:48px;height:44px;border-radius:22px;background:rgb(255 255 255/.75);color:inherit}
+.hh .ic svg{width:20px;height:20px}
+.hm{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 0 20px}
+.hm a{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:16px;padding:4px 2px}
+.hm svg,.hb svg{stroke:none}.hm svg{width:76px;height:76px}
+.hm b{font-size:clamp(16px,4.6vw,18px);font-weight:600;margin-top:6px}.hm em{font-size:13px;margin-top:3px}
+.hb{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 16px 0 12px;border-radius:16px;background:linear-gradient(90deg,#dbe7ff,#edf2ff);margin-bottom:12px}
+.hb svg{width:34px;height:34px;flex:none}.hb b{font-size:17px;font-weight:600;white-space:nowrap}.hb em{flex:1;font-size:14px}.hb i{font-style:normal;font-size:24px;color:#5f6673}
+.hc{background:#fff;border-radius:16px;padding:16px 10px 10px}.hc h2{font-size:17px;font-weight:600;margin:0 6px 12px}
+.hg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hg a{background:#f7f8fa;border-radius:12px;padding:13px 7px 12px;white-space:nowrap}
+.hg span{display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600}.hg svg{width:18px;height:18px;flex:none;stroke:#22252c}.hg .c{stroke:#2f6bff}
+.hg em{display:block;font-size:12px;margin-top:6px}
+.hm a:active,.hb:active,.hg a:active{opacity:.6}
+@media(max-width:385px){.hg{gap:6px}.hc{padding-left:8px;padding-right:8px}.hg a{padding:12px 6px}.hg span{font-size:12.5px;gap:3px}.hg svg{width:16px;height:16px}.hg em{font-size:11px}}
+@media(max-width:350px){.hg{grid-template-columns:repeat(2,1fr)}}
 
-
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:12px;z-index:30;font-size:15px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#111;padding:10px 16px;border-radius:12px;z-index:30;font-size:15px;box-shadow:0 4px 16px rgb(0 0 0/.18)}
 
 /* exit confirm (phone back button on the home page) */
 #exitD{position:fixed;inset:0;z-index:40;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:24px}
-#exitD .exbox{width:min(320px,100%);background:#1c1c22;border:1px solid var(--line);border-radius:18px;padding:22px 20px 14px;display:grid;gap:18px;text-align:center}
+#exitD .exbox{width:min(320px,100%);background:#fff;color:#15171c;border-radius:20px;font-family:-apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",sans-serif;padding:22px 20px 14px;display:grid;gap:18px;text-align:center}
 #exitD b{font-size:18px;font-weight:600}
 #exitD .exbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#exitD button{height:46px;border-radius:12px;background:var(--chip);font-weight:600}
-#exitD #exitYes{background:#ff453a;color:#fff}
+#exitD button{height:46px;border-radius:23px;background:#eef0f4;font-weight:600}
+#exitD #exitYes{background:#d92d20;color:#fff}

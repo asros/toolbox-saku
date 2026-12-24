@@ -6,29 +6,39 @@
 <title>Toolbox saku</title>
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="claude:search" content="Kumpulan alat kecil untuk dipakai di HP, berisi jurnal harian bergaya iOS dengan foto, perasaan, pencarian dan backup, serta editor status teks 9:16 bergaya layar buat status WhatsApp atau Instagram Story: ketuk kartu untuk menulis, blok kata untuk tebal, miring atau warna lain, ganti font, warna teks, warna polos atau gradasi, lalu simpan atau bagikan sebagai gambar PNG 1080x1920. Tampilan gelap layar penuh seperti story maker.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#0b0b0d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.openai.com https://openlibrary.org https://en.wikipedia.org https://api.github.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#cfe0ff">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icons/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/icons/favicon.png?v=15">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png?v=15">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Literata:ital,wght@0,400;0,600;1,400;1,600&family=Bitter:ital,wght@0,400;0,600;1,400;1,600&family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=DM+Serif+Display:ital@0;1&family=Caveat:wght@400;600&family=Quicksand:wght@400;600;700&family=Inter:wght@400;600;700&family=Lexend+Deca:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/base.css?v=14">
-<link rel="stylesheet" href="assets/css/status-card.css?v=14">
-<link rel="stylesheet" href="assets/css/journal.css?v=14">
+<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Literata:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Bitter:ital,wght@0,400;0,600;1,400;1,600&family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=DM+Serif+Display:ital@0;1&family=Caveat:wght@400;600&family=Quicksand:wght@400;600;700&family=Inter:wght@400;600;700&family=Lexend+Deca:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/base.css?v=15">
+<link rel="stylesheet" href="assets/css/status-card.css?v=15">
+<link rel="stylesheet" href="assets/css/journal.css?v=15">
+<link rel="stylesheet" href="assets/css/news.css?v=15">
 </head>
 <body>
 
 <section class="view" id="v-home">
-  <div class="hhead"><h1>Toolbox saku</h1><button class="ic" id="setB" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
-  <p>Alat kecil untuk sehari-hari. <span id="homeDrive"></span></p>
-  <div class="apps">
-    <a class="app" href="#card"><i>&ldquo;</i>Status card</a>
-    <a class="app" href="#journal"><i class="jico"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 016.5 3H19v15H6.5A1.5 1.5 0 005 19.5z"/><path d="M5 19.5A1.5 1.5 0 006.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg></i>Jurnal</a>
-    <div class="app soon"><i>+</i>Tool baru</div>
+  <div class="hin">
+  <header class="hh"><h1>Toolbox</h1><button class="ic" id="setB" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></header>
+  <nav class="hm" aria-label="Tool">
+    <a href="#news"><svg aria-hidden="true" viewBox="0 0 72 72"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7fa9ff"/><stop offset="1" stop-color="#2459f5"/></linearGradient><filter id="fgw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter></defs><circle cx="53" cy="50" r="13" fill="#8fd0ff" filter="url(#fgw)" opacity=".8"/><rect x="12" y="13" width="40" height="46" rx="9" fill="url(#gw)"/><path d="M44 27h11a6 6 0 016 6v18a8 8 0 01-8 8h-9z" fill="#9fc0ff" opacity=".85"/><rect x="20" y="22" width="24" height="12" rx="3" fill="#fff"/><path d="M21 42h22M21 50h14" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg><b>Wawasan</b><em>Berita dan materi</em></a>
+    <a href="#journal"><svg aria-hidden="true" viewBox="0 0 72 72"><defs><linearGradient id="gj" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58dcb4"/><stop offset="1" stop-color="#0b9f78"/></linearGradient><filter id="fgj" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter></defs><circle cx="53" cy="50" r="13" fill="#b5f29a" filter="url(#fgj)" opacity=".8"/><rect x="14" y="11" width="44" height="50" rx="9" fill="url(#gj)"/><path d="M14 20a9 9 0 019-9h2v50h-2a9 9 0 01-9-9z" fill="#087a5d" opacity=".55"/><path d="M34 25h15M34 34h10" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M41 53l3-9 14-14 6 6-14 14z" fill="#fff" opacity=".92"/></svg><b>Jurnal</b><em id="hJur">Catatan harian</em></a>
+    <a href="#card"><svg aria-hidden="true" viewBox="0 0 72 72"><defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb067"/><stop offset="1" stop-color="#fb5a35"/></linearGradient><filter id="fgc" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter></defs><circle cx="53" cy="50" r="13" fill="#ffd84f" filter="url(#fgc)" opacity=".8"/><path d="M20 13h32a10 10 0 0110 10v20a10 10 0 01-10 10H37L25 63V53h-5a10 10 0 01-10-10V23a10 10 0 0110-10z" fill="url(#gc)"/><path d="M25 38v-6c0-4 2-7 6-8M39 38v-6c0-4 2-7 6-8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="27" cy="37" r="4.5" fill="#fff"/><circle cx="41" cy="37" r="4.5" fill="#fff"/></svg><b>Status card</b><em>Buat kartu baru</em></a>
+  </nav>
+  <a class="hb hide" id="hRev" href="#news/belajar"><svg aria-hidden="true" viewBox="0 0 72 72"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7fa9ff"/><stop offset="1" stop-color="#2459f5"/></linearGradient><filter id="fgb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter></defs><circle cx="53" cy="50" r="13" fill="#8fd0ff" filter="url(#fgb)" opacity=".8"/><circle cx="36" cy="36" r="24" fill="url(#gb)"/><path d="M36 23v14l9 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Ingat lagi</b><em id="hRevN"></em><i aria-hidden="true">&rsaquo;</i></a>
+  <div class="hc" id="hSc"><h2>Pintasan</h2><nav class="hg" aria-label="Pintasan">
+      <a href="#news/belajar" data-t="belajar"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path class="c" d="M7 11.5V16c3 2.4 7 2.4 10 0v-4.5"/></svg>Belajar</span><em>2 menit sehari</em></a>
+      <a href="#news/buku" data-t="buku"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z"/><path class="c" d="M9 9h6M9 13h4"/></svg>Buku</span><em>Untuk Anda</em></a>
+      <a href="#news/github" data-t="github"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path class="c" d="M13.5 5l-3 14"/></svg>GitHub</span><em>Repo trending</em></a>
+      <a href="#news/ai" data-t="ai"><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path class="c" d="M12 7V3.500M9.500 12v2M14.500 12v2"/></svg>AI</span><em>Berita terbaru</em></a>
+      <a href="#news/ekonomi" data-t="ekonomi"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path class="c" d="M8 14l4-4 3 3 5-6"/></svg>Ekonomi</span><em>Rupiah, inflasi</em></a>
+      <a href="#news/tersimpan" data-t="tersimpan"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/><path class="c" d="M10 9h4"/></svg>Tersimpan</span><em>Baca lagi nanti</em></a>
+  </nav></div>
   </div>
-  <div><button id="inst" class="hide">Install aplikasi</button></div>
 </section>
 
 <section class="view" id="v-card">
@@ -97,18 +107,20 @@
 
 <section class="view" id="v-journal">
   <div class="jtop">
-    <button class="jlink" id="jBack">&lsaquo; Tool</button>
+    <button class="jback" id="jBack" aria-label="Kembali ke semua tool"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 class="jt">Jurnal</h1>
     <span class="sp"></span>
     <button class="jlink" id="jSetB">Backup</button>
   </div>
   <div class="jscroll">
-    <h1 class="jt">Jurnal</h1>
     <div id="jWarn" class="jbanner hide"></div>
     <label class="jsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="jQ" placeholder="Cari" aria-label="Cari jurnal"></label>
     <div id="jList"></div>
   </div>
   <button class="jfab" id="jNew" aria-label="Tulis jurnal baru"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 </section>
+
+<section class="view" id="v-news"></section>
 
 <div id="jEd" class="jsheet hide" role="dialog" aria-label="Tulis jurnal">
   <div class="jbar">
@@ -141,7 +153,7 @@
 </div>
 
 <div id="jSet" class="jsheet hide" role="dialog" aria-label="Backup jurnal">
-  <div class="jbar"><span class="sp"></span><b>Backup jurnal</b><span class="sp"></span><button class="jlink b" id="jSetClose">Selesai</button></div>
+  <div class="jbar"><button class="jback" id="jSetClose" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="jt">Backup jurnal</h2></div>
   <div class="jbody">
     <div class="jlab">Sinkron Google Drive</div>
     <div class="jgrpL"><div class="jrow"><span>Akun</span><span class="jm2" id="jDrv">Belum terhubung</span></div></div>
@@ -161,7 +173,7 @@
 </div>
 
 <div id="setS" class="jsheet hide" role="dialog" aria-label="Pengaturan">
-  <div class="jbar"><span class="sp"></span><b>Pengaturan</b><span class="sp"></span><button class="jlink b" id="setClose">Selesai</button></div>
+  <div class="jbar"><button class="jback" id="setClose" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="jt">Pengaturan</h2></div>
   <div class="jbody">
     <div class="jlab">Sinkron Google Drive</div>
     <div class="jgrpL">
@@ -172,8 +184,18 @@
     <button class="jbtn sec hide" id="gSync">Sinkron sekarang</button>
     <button class="jbtn sec hide" id="gOff" style="color:#ff3b30">Putuskan Google Drive</button>
     <p class="jnote" id="gNote"></p>
+    <div class="jlab">AI untuk Wawasan: terjemahan, ringkasan, buku, dan materi</div>
+    <div class="jgrpL">
+      <div class="jrow"><span>OpenAI</span><span class="jm2" id="aiSt">Belum ada API key</span></div>
+      <div class="jrow"><span>Terakhir</span><span class="jm2" id="aiLast">Belum dipakai</span></div>
+      <label class="jrow aikey"><span>API key</span><input type="password" id="aiKey" placeholder="sk-..." autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    </div>
+    <button class="jbtn" id="aiSave">Simpan API key</button>
+    <button class="jbtn sec hide" id="aiOff" style="color:#ff3b30">Hapus API key</button>
+    <p class="jnote">Buat key di platform.openai.com. Key hanya disimpan di perangkat ini, tidak ikut ke Google Drive, dan hanya dikirim ke OpenAI. Biayanya masuk ke akun OpenAI Anda, jadi pasang batas pemakaian di sana.</p>
     <div class="jlab">Yang ikut tersinkron</div>
     <div class="jgrpL" id="gTools"></div>
+    <button class="jbtn sec hide" id="inst">Install aplikasi</button>
   </div>
 </div>
 
@@ -194,10 +216,12 @@
 </div>
 <div id="toast" class="hide"></div>
 
-<script src="assets/js/core.js?v=14"></script>
-<script src="assets/js/status-card.js?v=14"></script>
-<script src="assets/js/journal.js?v=14"></script>
-<script src="assets/js/drive-sync.js?v=14"></script>
-<script src="assets/js/app.js?v=14"></script>
+<script src="assets/js/core.js?v=15"></script>
+<script src="assets/js/status-card.js?v=15"></script>
+<script src="assets/js/journal.js?v=15"></script>
+<script src="assets/js/drive-sync.js?v=15"></script>
+<script src="assets/js/ai.js?v=15"></script>
+<script src="assets/js/news.js?v=15"></script>
+<script src="assets/js/app.js?v=15"></script>
 </body>
 </html>

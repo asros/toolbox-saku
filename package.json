@@ -1,0 +1,10 @@
+{
+  "name": "toolbox-saku",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "news": "node scripts/fetch-news.mjs"
+  }
+}

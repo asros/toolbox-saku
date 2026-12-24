@@ -112,7 +112,6 @@ function gUi(msg){
     :on?`Semua tool tersimpan otomatis ke folder ${FOLDER} di Google Drive akun ini, beberapa detik setelah ada perubahan.`
     :`Hubungkan sekali, lalu semua tool otomatis tersimpan ke folder ${FOLDER} di Google Drive. Aplikasi hanya bisa membuka file yang dibuatnya sendiri.`;
   $('gTools').innerHTML=Object.values(SYNC).map(p=>`<div class="jrow"><span>${esc(p.label)}</span><span class="jm2">${esc(p.what())}</span></div>`).join('');
-  $('homeDrive').textContent=on?(hasDirty(g)?'Drive: ada perubahan':'Drive: tersinkron'):'';
   if($('jDrv'))$('jDrv').textContent=on?g.email:'Belum terhubung';
 }
 function openSettings(){$('setS').classList.remove('hide');gUi();if(driveOn())loadGsi().catch(()=>{})}
